@@ -26,3 +26,8 @@ La cadena de conexión **no** va en el repo. Guárdala en user-secrets:
    (La variable solo vale en esa consola; no la guardes en archivos.)
 
 Pruebas con base real: define `CONTROLRUTA_TEST_CONNECTION` (usuario con permiso para crear bases, p. ej. un PostgreSQL local). Sin ella, esas 3 pruebas se omiten con aviso. El CI las corre con un PostgreSQL de servicio.
+
+## Primer administrador
+Después de aplicar las migraciones, en la **Consola del Administrador de paquetes**:
+`$env:CONTROLRUTA_ADMIN_PASSWORD="<contraseña de 10+ caracteres>"; dotnet run --project src/ControlRuta.Web -- crear-admin tu@correo.com`
+La contraseña solo vive en esa sesión de consola; no se guarda en ningún archivo. Luego **Depurar > Iniciar sin depurar** y entra con ese correo. Roles definidos: Admin, Despacho, Motorista (por ahora solo se usa Admin).
