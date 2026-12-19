@@ -16,3 +16,13 @@ Primer módulo: **Programación semanal**. Ver `REGLAS.md` y `docs/`.
 4. Para ver la web: clic derecho en `ControlRuta.Web` > **Establecer como proyecto de inicio**, luego **Depurar > Iniciar sin depurar**.
 
 Sin secretos en el repo. Regla de costos: solo servicios gratuitos (ver `REGLAS.md`).
+
+## Base de datos (PostgreSQL)
+La cadena de conexión **no** va en el repo. Guárdala en user-secrets:
+1. Clic derecho en `ControlRuta.Web` > **Administrar secretos de usuario**.
+2. Pega en el JSON: `{ "ConnectionStrings": { "ControlRuta": "<tu cadena de Neon o local>" } }` (usa una base nueva, distinta a la de ControlRuta v1).
+3. Crear/actualizar las tablas: **Herramientas > Administrador de paquetes NuGet > Consola del Administrador de paquetes**, con proyecto predeterminado `ControlRuta.Infrastructure`, y ejecuta
+   `$env:CONTROLRUTA_CONNECTION="<tu cadena>"; dotnet ef database update -p src/ControlRuta.Infrastructure`.
+   (La variable solo vale en esa consola; no la guardes en archivos.)
+
+Pruebas con base real: define `CONTROLRUTA_TEST_CONNECTION` (usuario con permiso para crear bases, p. ej. un PostgreSQL local). Sin ella, esas 3 pruebas se omiten con aviso. El CI las corre con un PostgreSQL de servicio.
